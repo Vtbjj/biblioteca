@@ -17,6 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 from rest_framework.routers import SimpleRouter
+from django.http import JsonResponse
 
 from leitores.views import LeitorViewSet
 from emprestimos.views import EmprestimoViewSet
@@ -25,7 +26,22 @@ router = SimpleRouter()
 router.register(r'leitores', LeitorViewSet, basename='leitor')
 router.register(r'emprestimos', EmprestimoViewSet, basename='emprestimo')
 
+
+def inicio(request):
+    return JsonResponse({
+        'mensagem': 'API da Biblioteca',
+        'rotas': {
+            'livros': '/api/livros/',
+            'leitores': '/api/leitores/',
+            'emprestimos': '/api/emprestimos/',
+            'emprestimos_ativos': '/api/emprestimos/ativos/',
+            'admin': '/admin/',
+        },
+    })
+
+
 urlpatterns = [
+    path('', inicio, name='inicio'),
     path('admin/', admin.site.urls),
     path('api/livros/', include('livros.urls')),
     path('api/', include(router.urls)),
