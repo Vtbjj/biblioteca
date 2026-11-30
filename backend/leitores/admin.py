@@ -5,5 +5,5 @@ from .models import Leitor
 
 @admin.register(Leitor)
 class LeitorAdmin(admin.ModelAdmin):
-    list_display = ('nome', 'email', 'telefone', 'cadastrado_em')
+    list_display = ('nome', 'email', 'data_cadastro')
     search_fields = ('nome', 'email')

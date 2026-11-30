@@ -5,5 +5,5 @@ from .models import Livro
 
 @admin.register(Livro)
 class LivroAdmin(admin.ModelAdmin):
-    list_display = ('titulo', 'autor', 'isbn', 'ano_publicacao', 'quantidade')
-    search_fields = ('titulo', 'autor', 'isbn')
+    list_display = ('titulo', 'autor', 'genero', 'ano_publicacao')
+    search_fields = ('titulo', 'autor')

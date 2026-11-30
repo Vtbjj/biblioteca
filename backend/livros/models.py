@@ -2,11 +2,16 @@ from django.db import models
 
 
 class Livro(models.Model):
-    titulo = models.CharField(max_length=200)
-    autor = models.CharField(max_length=150)
-    isbn = models.CharField(max_length=13, unique=True)
+    GENEROS = [
+        ('FICCAO', 'Ficcao'),
+        ('TECNICO', 'Tecnico'),
+        ('DIDATICO', 'Didatico'),
+    ]
+
+    titulo = models.CharField(max_length=150)
+    autor = models.CharField(max_length=100)
+    genero = models.CharField(max_length=8, choices=GENEROS)
     ano_publicacao = models.PositiveIntegerField()
-    quantidade = models.PositiveIntegerField(default=1)
 
     class Meta:
         ordering = ['titulo']

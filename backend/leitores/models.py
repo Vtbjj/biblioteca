@@ -2,10 +2,10 @@ from django.db import models
 
 
 class Leitor(models.Model):
-    nome = models.CharField(max_length=120)
+    nome = models.CharField(max_length=100)
     email = models.EmailField(unique=True)
-    telefone = models.CharField(max_length=20, blank=True)
-    cadastrado_em = models.DateTimeField(auto_now_add=True)
+    senha = models.CharField(max_length=128)
+    data_cadastro = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ['nome']
