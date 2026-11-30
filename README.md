@@ -1,38 +1,46 @@
 # Biblioteca
 
-Projeto Django do laboratório de Programação Back End.
+Projeto desenvolvido para a Segunda Avaliação de Laboratório de Programação Back End.
 
-## Estrutura
+**Aluno:** Vitor Hugo Oliveira  
+**Matrícula:** RA202423030
 
-- `backend/config/`: configuracoes do projeto Django
-- `backend/leitores/`: aplicacao de leitores
-- `backend/livros/`: aplicacao de livros
-- `backend/emprestimos/`: aplicacao de emprestimos
-- `backend/manage.py`: interface administrativa do Django
+## Repositórios
 
-## Executar localmente
+- GitHub: https://github.com/Vtbjj/biblioteca
+- Docker Hub: https://hub.docker.com/r/Vtbjj/biblioteca-web
+
+## Como executar
+
+1. Clone o repositório:
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python backend/manage.py migrate
-python backend/manage.py runserver
+git clone https://github.com/Vtbjj/biblioteca.git
+cd biblioteca
 ```
 
-Acesse http://127.0.0.1:8000/.
-
-## Modulos
-
-- **Leitores:** cadastro de leitores com nome, e-mail e telefone.
-- **Livros:** cadastro de titulo, autor, ISBN, ano e quantidade disponivel.
-- **Emprestimos:** relacionamento entre leitor, livro e datas de emprestimo/devolucao.
-
-As tabelas podem ser administradas em http://127.0.0.1:8000/admin/.
-
-## Executar com Docker
+2. Crie o arquivo de ambiente:
 
 ```powershell
 Copy-Item .env.example .env
+```
+
+3. Inicie os containers:
+
+```powershell
+docker compose up --build
+```
+
+4. A API estará disponível em:
+
+- http://localhost:8000/api/livros/
+- http://localhost:8000/api/leitores/
+- http://localhost:8000/api/emprestimos/
+- http://localhost:8000/admin/
+
+## Executar a imagem do Docker Hub
+
+```powershell
+docker pull Vtbjj/biblioteca-web:v1
 docker compose up --build
 ```
